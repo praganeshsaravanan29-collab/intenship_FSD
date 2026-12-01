@@ -1,21 +1,22 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+import Api from '../components/api';
 
 
 function App() {
  // const [email, setEmail] = useState("....")
  //  const [pass, setPass] = useState("")
-  function print(){
-    console.log("printing inside the print function")
-    console.log(email,pass)
-  }
-  const location=useLocation();
+//  function print(){
+  //  console.log("printing inside the print function")
+ //   console.log(email,pass)
+  //}
+  
  
   const[logindata,setlogindata]=useState({
     email:"",
     password:""
   })
-  const regdata=location.state;
+  
   function handlechange(e){
     e.preventDefault();
     setlogindata({
@@ -25,17 +26,23 @@ function App() {
   }
   const navigate=useNavigate();
 
-  const e = (event) => {
-    event.preventDefault()
-    console.log("regdata",regdata.name)
-    if(logindata.email===regdata.email && logindata.password===regdata.password){
-
-      alert("login successfull")
-        navigate("/dashboard",{state:logindata})
-    }else{
-      alert("registration failed")
+async function print(e) {
+    e.preventDefault();
+    try {
+      const response = await Api.post("/api/user/login", {
+        email: logindata.email,
+        password: logindata.password
+      });
+      if (response.data.success === true) {
+        alert("Login successful");
+        navigate("/Dashboard", {
+          state: response.data.user
+        });
+      }
+    } catch (error) {
+      alert(error.response.data.message || "Login failed");
+      console.log(error.response?.data);
     }
-   
   }
   return (
         
@@ -52,7 +59,7 @@ function App() {
             
         
     
-        <form onSubmit={e}  className="flex flex-col gap-3 max-w-sm mx-auto mt-10 p-6 border border-stone-300 rounded-xl bg-amber-50 shadow-md">
+        <form onSubmit={print}  className="flex flex-col gap-3 max-w-sm mx-auto mt-10 p-6 border border-stone-300 rounded-xl bg-amber-50 shadow-md">
           <h1 className="text-2xl font-bold text-brown-500 text-center">Login Page</h1>
             <input type='email' required placeholder='enter your email' name='email' onChange={handlechange}  className="border p-2 rounded-xl text-black"/>
             <br></br>
