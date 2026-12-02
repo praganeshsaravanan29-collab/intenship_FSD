@@ -1,5 +1,6 @@
 const User=require("../models/user")
 const bcrypt=require("bcrypt")
+const JWT=require("jsonwebtoken")
 const registerUser=async(req,res)=>{
     try{
         const{name,email,password,age}=req.body
@@ -76,12 +77,25 @@ const loginUser = async(req,res) =>{
                 message:"no user id found"
             })
         }
+const token = JWT.sign(
+    {
+        id: user._id,
+        email: user.email,
+        role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+        expiresIn: process.env.JWT_EXPIRES
+    }
+);
         res.status(200).json({
                 success: true,
         message: "login success",
+        token:token,
+        role:user.role,
         user: {
             username: user.name,
-            password: user.password,
+           // password: user.password,
             email: user.email
         }
         })

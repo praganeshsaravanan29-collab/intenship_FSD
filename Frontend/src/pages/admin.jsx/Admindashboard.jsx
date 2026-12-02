@@ -5,22 +5,29 @@ import { useState } from "react";
 function Admindashboard() {
     const[userdata,setUserdata]=useState([]);
     useEffect(()=>{  
-            try{     
-            const getdata=async()=>{    
-            const response=await Api.get("/api/user/getuser")
+               
+            const getdata=async()=>{
+                 try{ 
+                    const token=localStorage.getItem("token")    
+            const response=await Api.get("/api/user/getUser",{
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+            });
             console.log(response.data);
                 if(response.data.success===true){
                     setUserdata(response.data.data)
                     console.log(response.data.message)
                 }else{
                     console.log(response.data.message)
-                }}
+                }
                 getdata()
             }
             catch(error){
                 console.log(error.response.data)
             }}
-    ,[])
+        }
+            ,[])
     return (   <div>
             <h1>AdminDashboard</h1>
             <table>

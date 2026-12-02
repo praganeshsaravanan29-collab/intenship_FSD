@@ -34,6 +34,7 @@ async function print(e) {
         password: logindata.password
       });
       if (response.data.success === true) {
+      localStorage.setItem("token",response.data.token)    
         alert("Login successful");
         navigate("/Dashboard", {
           state: response.data.user
