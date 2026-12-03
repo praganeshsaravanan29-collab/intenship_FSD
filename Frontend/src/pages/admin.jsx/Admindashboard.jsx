@@ -9,7 +9,7 @@ function Admindashboard() {
             const getdata=async()=>{
                  try{ 
                     const token=localStorage.getItem("token")    
-            const response=await Api.get("/api/user/getUser",{
+            const response=await Api.get("/api/user/getUsers",{
                 headers:{
                     Authorization:`Bearer ${token}`
                 }
@@ -21,11 +21,12 @@ function Admindashboard() {
                 }else{
                     console.log(response.data.message)
                 }
-                getdata()
+              
             }
             catch(error){
-                console.log(error.response.data)
+                console.log(error.response.data.message)
             }}
+             getdata();
         }
             ,[])
     return (   <div>

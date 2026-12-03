@@ -74,7 +74,7 @@ const loginUser = async(req,res) =>{
         if(!validatepass){
             return res.status(400).json({
                 sucess: false,
-                message:"no user id found"
+                message:"password invalid"
             })
         }
 const token = JWT.sign(
@@ -100,28 +100,9 @@ const token = JWT.sign(
         }
         })
     } catch(error){
-        res.status(500).json({
-              success:false,
-            message: error
-        })
-    }
-}
-const getUser=async(req,res) =>{
-    try{
-        const user=await User.find().select("-password")
-        res.status(200).json({
-            success:true,
-            message:"data fetched",
-            data:user
-        })
-
-    }catch(error){
-        res.status(500).json({
-            success:false,
-            message:"failed to fetch"
-        })
-
+      next(error)
     }
 }
 
-module.exports = {registerUser, loginUser,getUser}
+
+module.exports = {registerUser, loginUser}

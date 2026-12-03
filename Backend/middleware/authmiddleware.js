@@ -6,7 +6,7 @@ const authmiddleware = async (req, res, next) => {
         
     //auth header
     const authheader = req.headers.authorization;
-
+        console.log(authheader)
     //checking header
     if(!authheader || !authheader.startsWith("Bearer")){
         return res.status(400).json({
@@ -33,7 +33,7 @@ const authmiddleware = async (req, res, next) => {
 
     req.user = {
         id: user._id,
-        role: "user.role"
+        role: user.role
     }
 
     next();
@@ -42,7 +42,7 @@ const authmiddleware = async (req, res, next) => {
         if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
             return res.status(401).json({
                 success: false,
-                message: "Invalid or Expired Toked"
+                message: error.message
             })
         }
         return res.status(500).json({
