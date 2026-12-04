@@ -17,7 +17,7 @@ const getUser=async(req,res) =>{
 
     }
 }
-const getuserbyId=async(req,res)=>{
+const getuserbyId=async(req,res,next)=>{
     try{
         const userdata=await User.findById(req.user.id).select("-password")
         res.status(200).json({
