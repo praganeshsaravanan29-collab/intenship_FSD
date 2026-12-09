@@ -2,7 +2,7 @@ import axios from "axios"
 
 
     const Api=axios.create({
-        baseURL:"intenship-fsd-7crl.vercel.app"
+        baseURL:"https://intenship-fsd-7crl.vercel.app/api"
     })
 
 
