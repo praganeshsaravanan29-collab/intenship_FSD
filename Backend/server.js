@@ -14,7 +14,7 @@ const errorhandling = require("./middleware/errormiddlewarehandling")
 const allowedorigins=["http://localhost:5173",
     "intenship-fsd.vercel.app"
 ]
-const limiter=require("../Backend/middleware/ratelimitmiddleware")
+const limiter=require("./middleware/ratelimitmiddleware")
 const corsOption={
     origin:function(origin,callback){
         if(!origin){
