@@ -16,7 +16,7 @@ const registerUser=async(req,res,next)=>{
         if(existinguser){
             return res.status(409) .json({
                 success:false,
-                message:"user already exists",
+                message:"user already existsss",
                 exist:true
 
             })
