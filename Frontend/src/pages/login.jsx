@@ -29,7 +29,7 @@ function App() {
 async function print(e) {
     e.preventDefault();
     try {
-      const response = await Api.post("/api/auth/login", {
+      const response = await Api.post("/auth/login", {
         email: logindata.email,
         password: logindata.password
       });
