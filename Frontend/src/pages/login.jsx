@@ -37,7 +37,7 @@ async function print(e) {
       localStorage.setItem("token",response.data.token)  
       const decode=jwtDecode(response.data.token)  
       if(decode.role==="admin"){
-        alert("admin registration successfull")
+        alert("admin registration successfullll")
         navigate("/admin")
       }else{
 
