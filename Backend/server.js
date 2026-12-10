@@ -12,16 +12,18 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const errorhandling = require("./middleware/errormiddlewarehandling");
 const limiter = require("./middleware/ratelimitmiddleware");
+const taskRoutes = require("./routes/taskRoutes");
 
 
 const allowedorigins = [
     "http://localhost:5173",
+    "http://localhost:5174",
     "https://intenship-fsd.vercel.app"
 ];
 
 const corsOption = {
     origin: function (origin, callback) {
-        if (!origin || allowedorigins.includes(origin)) {
+        if (!origin || allowedorigins.includes(origin) || origin.startsWith("http://localhost:")) {
             callback(null, true);
         } else {
             callback(new Error("Not allowed by CORS"));
@@ -38,11 +40,14 @@ app.use(cors(corsOption));
 app.use(express.json());
 
 
+
 app.use(limiter);
 
 
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/tasks",taskRoutes);
+
 
 
 app.use(errorhandling);

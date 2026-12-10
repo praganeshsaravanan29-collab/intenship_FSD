@@ -22,7 +22,9 @@ function Register() {
                 navigate("/",{state:data})
             }
         }catch(error){
-            console.log(error.response.data.message)
+            const errorMsg = error.response?.data?.message || error.message || "Registration failed";
+            console.log(errorMsg);
+            alert(errorMsg);
         }
     }
     return (
