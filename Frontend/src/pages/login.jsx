@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Api from '../components/api';
 import {jwtDecode} from 'jwt-decode' 
 
@@ -73,6 +73,16 @@ async function print(e) {
             <input type='password' required placeholder='enter your password' name='password' onChange={handlechange}  className="border p-2 rounded-xl text-black"/>
             <br></br>
             <button type='submit'className="bg-blue-500 text-brown p-2 rounded hover:bg-blue-600">Submit</button>
+            <p className="text-center text-sm text-gray-700 mt-2">
+              Don't have an account?{" "}
+              <button
+                type="button"
+                onClick={() => navigate("/registers")}
+                className="text-blue-600 font-semibold hover:underline"
+              >
+                Register
+              </button>
+            </p>
         </form>
       </div>
     )

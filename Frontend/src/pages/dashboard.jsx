@@ -49,13 +49,27 @@ function Dashboard() {
                     Dashboard
                 </h1>
 
-                {/* Navigate to Task Page */}
-                <button
-                    onClick={() => navigate("/tasks")}
-                    className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
-                >
-                    View Tasks
-                </button>
+                <div className="flex gap-3">
+                    <button
+                        onClick={() => navigate("/team")}
+                        className="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700"
+                    >
+                        Team
+                    </button>
+                    <button
+                        onClick={() => navigate("/projects")}
+                        className="bg-purple-600 text-white px-5 py-2 rounded-lg hover:bg-purple-700"
+                    >
+                        Projects
+                    </button>
+                    {/* Navigate to Task Page */}
+                    <button
+                        onClick={() => navigate("/tasks")}
+                        className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+                    >
+                        View Tasks
+                    </button>
+                </div>
 
             </div>
 

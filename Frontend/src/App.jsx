@@ -13,6 +13,8 @@ import Admindashboard from './pages/admin.jsx/Admindashboard'
 import Adminsettings from '../src/pages/admin.jsx/settings'
 import Userdetails from './pages/admin.jsx/userdetails'
 import Admin from './pages/admin.jsx/adminlayout'
+import Adminproject from './pages/admin.jsx/adminproject'
+import Teamdetails from './pages/admin.jsx/teamdetails'
 
 
 function App(){
@@ -31,6 +33,8 @@ function App(){
         <Route path="/registers" element={<Registers/>} />
         <Route path="/admin" element={<Admin/>}>
           <Route path="admindashboard" element={<Admindashboard/>} />
+          <Route path="adminproject" element={<Adminproject/>} />
+          <Route path="teamdetails" element={<Teamdetails/>} />
           <Route path="settings" element={<Adminsettings/>} />
           <Route path="userdetails" element={<Userdetails/>} />
 

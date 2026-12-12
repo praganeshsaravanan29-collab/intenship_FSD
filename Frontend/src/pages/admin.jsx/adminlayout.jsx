@@ -10,6 +10,12 @@ function Adminlayout() {
                 <Link to={"/tasks"} className="font-medium text-blue-600 hover:underline">
                     Tasks
                 </Link>
+                <Link to={"adminproject"} className="font-medium text-blue-600 hover:underline">
+                    Projects
+                </Link>
+                <Link to={"teamdetails"} className="font-medium text-blue-600 hover:underline">
+                    Team Details
+                </Link>
                 <Link to={"Settings"} className="font-medium text-blue-600 hover:underline">
                     Settings
                 </Link>

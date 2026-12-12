@@ -13,6 +13,8 @@ const userRoutes = require("./routes/userRoutes");
 const errorhandling = require("./middleware/errormiddlewarehandling");
 const limiter = require("./middleware/ratelimitmiddleware");
 const taskRoutes = require("./routes/taskRoutes");
+const teamRoutes = require("./routes/teamRoutes");
+const projectRoutes = require("./routes/projectRoutes");
 
 
 const allowedorigins = [
@@ -47,6 +49,8 @@ app.use(limiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/tasks",taskRoutes);
+app.use("/api/teams", teamRoutes);
+app.use("/api/projects", projectRoutes);
 
 
 
